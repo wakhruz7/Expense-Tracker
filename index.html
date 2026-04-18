@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expense Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="container">
+    <header class="header">
+      <h1>Expense Tracker</h1>
+      <p class="subtitle">Xarajatlaringizni nazorat qiling</p>
+    </header>
+
+    <!-- Stats -->
+    <div class="stats">
+      <div class="stat-card income">
+        <span class="stat-label">Jami kirim</span>
+        <span class="stat-value" id="total-income">$0.00</span>
+      </div>
+      <div class="stat-card balance">
+        <span class="stat-label">Qoldiq</span>
+        <span class="stat-value" id="balance">$0.00</span>
+      </div>
+      <div class="stat-card expense">
+        <span class="stat-label">Jami chiqim</span>
+        <span class="stat-value" id="total-expense">$0.00</span>
+      </div>
+    </div>
+
+    <!-- Form -->
+    <div class="form-card">
+      <h2 class="form-title">Yangi yozuv qo'shish</h2>
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="desc">Tavsif</label>
+          <input type="text" id="desc" placeholder="Masalan: Kafe uchun..." />
+        </div>
+        <div class="form-group">
+          <label for="amount">Summa ($)</label>
+          <input type="number" id="amount" placeholder="0.00" min="0" step="0.01" />
+        </div>
+        <div class="form-group">
+          <label for="category">Kategoriya</label>
+          <select id="category">
+            <option value="Oziq-ovqat">🍔 Oziq-ovqat</option>
+            <option value="Transport">🚗 Transport</option>
+            <option value="Ko'ngilochar">🎮 Ko'ngilochar</option>
+            <option value="Sog'liq">💊 Sog'liq</option>
+            <option value="Ta'lim">📚 Ta'lim</option>
+            <option value="Kommunal">💡 Kommunal</option>
+            <option value="Kiyim">👕 Kiyim</option>
+            <option value="Boshqa">📦 Boshqa</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="type">Turi</label>
+          <select id="type">
+            <option value="expense">Chiqim</option>
+            <option value="income">Kirim</option>
+          </select>
+        </div>
+      </div>
+      <button class="add-btn" id="add-btn">+ Qo'shish</button>
+    </div>
+
+    <!-- Filter + List -->
+    <div class="list-card">
+      <div class="list-header">
+        <h2 class="list-title">Yozuvlar</h2>
+        <div class="filters">
+          <select id="filter-type">
+            <option value="all">Hammasi</option>
+            <option value="expense">Chiqim</option>
+            <option value="income">Kirim</option>
+          </select>
+          <select id="filter-cat">
+            <option value="all">Barcha kategoriya</option>
+          </select>
+        </div>
+      </div>
+      <div id="list"></div>
+    </div>
+
+    <!-- Chart -->
+    <div class="chart-card">
+      <h2 class="chart-title">Kategoriya bo'yicha chiqimlar</h2>
+      <div id="chart"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
